@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذكريات عام 2026 ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(to right bottom, #ffdde1, #ffafbd);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .heart-bg {
+            position: absolute;
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.3;
+            font-size: 2em;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            color: #d82c6b;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        p.subtitle { font-size: 1.2rem; opacity: 0.9; }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 90%;
+            max-width: 1200px;
+            padding-bottom: 50px;
+        }
+
+        .quarter-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quarter-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-decoration {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2.5em;
+            opacity: 0.7;
+            color: #ff9aa2;
+        }
+
+        h2 { color: #d82c6b; margin-top: 0; font-size: 1.8rem; margin-bottom: 5px; }
+        .months-label { font-size: 0.9rem; color: #777; margin-bottom: 20px; display: block; }
+
+        textarea {
+            flex-grow: 1;
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            color: #555;
+            resize: vertical;
+            min-height: 150px;
+            outline: none;
+        }
+
+        textarea:focus { border-color: #ffafbd; }
+
+        .save-indicator {
+            text-align: left;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #28a745;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" style="left: 10%; top: 15%;">❤️</div>
+    <div class="heart-bg" style="right: 15%; top: 30%;">✨</div>
+    <div class="heart-bg" style="left: 25%; bottom: 20%;">💖</div>
+    <div class="heart-bg" style="right: 5%; bottom: 10%;">🌟</div>
+    <div class="heart-bg" style="left: 60%; top: 5%;">💕</div>
+
+    <header>
+        <h1>قلوب تكتب، أحلام تكبر... 💌</h1>
+        <p class="subtitle">كل ربع من عامنا الجديد، صفحة حب نخطّها معاً.</p>
+    </header>
+
+    <div class="cards-container">
+        <div class="quarter-card">
+            <div class="card-decoration">🌸</div>
+            <h2>بداية حلوة</h2>
+            <span class="months-label">يناير • فبراير • مارس</span>
+            <textarea id="text-q1" placeholder="هنا نكتب أحلامنا الأولى، وعودنا، وخطواتنا المشتركة لتبدأ سنة أجمل." oninput="saveData('q1')"></textarea>
+            <span class="save-indicator" id="save-q1">تم الحفظ تلقائياً!</span>
+        </div>
+
+        <div class="quarter-card">
+            <div class="card-decoration">☀️</div>
+            <h2>أيام ربيعية</h2>
+            <span class="months-label">أبريل • مايو • يونيو</span>
+            <textarea id="text-q2" placeholder="ما هي المغامرات التي تنتظرنا في هذا الفصل؟ أي أماكن نود زيارتها؟" oninput="saveData('q2')"></textarea>
+            <span class="save-indicator" id="save-q2">تم الحفظ تلقائياً!</span>
+        </div>
+
+        <div class="quarter-card">
+            <div class="card-decoration">🌈</div>
+            <h2>صيف العمر</h2>
+            <span class="months-label">يوليو • أغسطس • سبتمبر</span>
+            <textarea id="text-q3" placeholder="ذكريات الصيف الحارة، الضحكات، والأوقات التي لا تُنسى..." oninput="saveData('q3')"></textarea>
+            <span class="save-indicator" id="save-q3">تم الحفظ تلقائياً!</span>
+        </div>
+
+        <div class="quarter-card">
+            <div class="card-decoration">🌟</div>
+            <h2>حصاد الحب</h2>
+            <span class="months-label">أكتوبر • نوفمبر • ديسمبر</span>
+            <textarea id="text-q4" placeholder="كيف سننهي عامنا؟ ما هي الإنجازات التي سنحتفل بها معاً؟" oninput="saveData('q4')"></textarea>
+            <span class="save-indicator" id="save-q4">تم الحفظ تلقائياً!</span>
+        </div>
+    </div>
+
+    <script>
+        function saveData(id) {
+            const textarea = document.getElementById('text-' + id);
+            localStorage.setItem('love_journal_2026_' + id, textarea.value);
+            const indicator = document.getElementById('save-' + id);
+            indicator.style.opacity = '1';
+            setTimeout(() => { indicator.style.opacity = '0'; }, 1500);
+        }
+
+        window.onload = () => {
+            ['q1', 'q2', 'q3', 'q4'].forEach(id => {
+                const savedText = localStorage.getItem('love_journal_2026_' + id);
+                if (savedText) {
+                    document.getElementById('text-' + id).value = savedText;
+                }
+            });
+        }
+    </script>
+</
